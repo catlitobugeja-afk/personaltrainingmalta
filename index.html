@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>1-to-1 Personal Training in Malta</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{
+  --sea:#0d3b5e; --sea-2:#14507d; --yellow:#f2b705; --red:#c8372d;
+  --bg:#f3f7f9; --surface:#ffffff; --text:#12222e; --muted:#4b6070; --line:#d3e0e8;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0a1a26;--surface:#102838;--text:#eaf2f7;--muted:#9fb6c6;--line:#1f3d52;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0a1a26;--surface:#102838;--text:#eaf2f7;--muted:#9fb6c6;--line:#1f3d52;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1.0625rem/1.6 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",Figtree,system-ui,sans-serif;line-height:1.05;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.25rem}
+
+/* hero */
+.hero{background:var(--sea);color:#fff;position:relative;overflow:hidden}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:1.25rem 0;gap:1rem}
+.brand{font:800 1.25rem "Bricolage Grotesque",sans-serif;text-decoration:none}
+.nav a.btn{padding:.55rem 1rem;font-size:.95rem}
+.hero-inner{padding:3.5rem 0 6rem;max-width:44rem}
+.hero h1{font-size:clamp(2.8rem,9vw,5.8rem);font-weight:800;letter-spacing:-.02em}
+.hero p{font-size:1.2rem;color:#d4e4f0;max-width:34rem;margin:1.5rem 0 2rem}
+.btn{display:inline-block;background:var(--yellow);color:#1a1400;font-weight:600;padding:.9rem 1.5rem;border-radius:.4rem;text-decoration:none;border:0;cursor:pointer;font-size:1rem}
+.btn:hover{background:#ffc928}
+.btn.ghost{background:transparent;color:#fff;border:2px solid #ffffff66;margin-left:.5rem}
+.btn.ghost:hover{border-color:#fff;background:transparent}
+.waves{position:absolute;left:0;right:0;bottom:0;height:3.5rem;display:block;width:100%}
+
+/* sections */
+section{padding:4.5rem 0}
+h2{font-size:clamp(2rem,5vw,3rem);font-weight:800;margin-bottom:.75rem}
+.lead{color:var(--muted);max-width:36rem;margin:0 0 2.5rem}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));counter-reset:s}
+.steps li{counter-increment:s;border-top:4px solid var(--yellow);padding-top:1rem}
+.steps li::before{content:counter(s);font:800 2.2rem "Bricolage Grotesque",sans-serif;color:var(--sea-2);display:block}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .steps li::before{color:var(--yellow)}}
+.steps h3{font-size:1.3rem;margin:.25rem 0 .4rem}
+.steps p{margin:0;color:var(--muted)}
+
+/* pricing */
+.plans{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));align-items:stretch}
+.plan{background:var(--surface);border:2px solid var(--line);border-radius:.6rem;padding:2rem;display:flex;flex-direction:column;position:relative}
+.plan.best{background:var(--sea);color:#fff;border-color:var(--sea)}
+.plan .tag{position:absolute;top:-.8rem;right:1.25rem;background:var(--red);color:#fff;font-weight:600;font-size:.85rem;padding:.2rem .7rem;border-radius:.3rem}
+.plan h3{font-size:1.6rem}
+.price{font:800 3.6rem/1 "Bricolage Grotesque",sans-serif;margin:1rem 0 .25rem}
+.price small{font:500 1rem Figtree,sans-serif;opacity:.75}
+.plan ul{list-style:none;padding:0;margin:1.25rem 0 2rem;display:grid;gap:.6rem;flex:1}
+.plan li{padding-left:1.6rem;position:relative}
+.plan li::before{content:"";position:absolute;left:0;top:.5em;width:.9rem;height:.5rem;border-left:3px solid var(--yellow);border-bottom:3px solid var(--yellow);transform:rotate(-45deg) translateY(-30%)}
+.plan:not(.best) .btn{background:var(--sea);color:#fff}
+.plan:not(.best) .btn:hover{background:var(--sea-2)}
+.note{color:var(--muted);margin-top:1.25rem;font-size:.95rem}
+
+/* about + contact */
+.about{display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));align-items:start}
+.about p{margin:0 0 1rem;max-width:34rem}
+.facts{background:var(--surface);border-left:6px solid var(--yellow);padding:1.5rem;display:grid;gap:.9rem}
+.facts div strong{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:1.15rem}
+.facts div span{color:var(--muted)}
+.contact{background:var(--sea);color:#fff;text-align:left}
+.contact p{color:#d4e4f0;max-width:34rem}
+.contact .row{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+footer{padding:1.5rem 0;color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (max-width:30rem){.btn.ghost{margin:.75rem 0 0}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="nav">
+      <a class="brand" href="#top">Carlito Bugeja Training</a>
+      <a class="btn" href="#contact">Contact me</a>
+    </div>
+    <div class="hero-inner" id="top">
+      <h1>Personal training in Malta, one to one.</h1>
+      <p>I'm Carlito, a Level 2 personal trainer. We train together, just you and me, and you can add nutrition coaching to your plan.</p>
+      <a class="btn" href="#pricing">See prices</a>
+      <a class="btn ghost" href="#contact">Get in touch</a>
+    </div>
+  </div>
+  <svg class="waves" viewBox="0 0 1200 56" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 28c100 0 100-20 200-20s100 20 200 20 100-20 200-20 100 20 200 20 100-20 200-20 100 20 200 20v28H0z" fill="#f2b705"/>
+    <path d="M0 40c100 0 100-18 200-18s100 18 200 18 100-18 200-18 100 18 200 18 100-18 200-18 100 18 200 18v16H0z" fill="var(--bg)"/>
+  </svg>
+</header>
+
+<main>
+<section id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="lead">No group classes. Every session is planned around you.</p>
+    <ol class="steps">
+      <li><h3>Intro chat</h3><p>We talk about your goal, injuries, schedule and where you like to train.</p></li>
+      <li><h3>Your plan</h3><p>I build a programme around you, and nutrition guidance too if you choose the full package.</p></li>
+      <li><h3>Train and adjust</h3><p>We train one to one, track your progress and change the plan as you improve.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="pricing" style="padding-top:1rem">
+  <div class="wrap">
+    <h2>Pick your plan</h2>
+    <p class="lead">Both plans are billed monthly.</p>
+    <div class="plans">
+      <article class="plan">
+        <h3>1-to-1 Training</h3>
+        <div class="price">€100<small> / month</small></div>
+        <ul>
+          <li>Personal training sessions with me</li>
+          <li>Programme written for your goal</li>
+          <li>Form coaching and progress tracking</li>
+          <li>Message support between sessions</li>
+        </ul>
+        <a class="btn" href="#contact">Choose Training</a>
+      </article>
+      <article class="plan best">
+        <span class="tag">With nutrition</span>
+        <h3>Full Package</h3>
+        <div class="price">€150<small> / month</small></div>
+        <ul>
+          <li>Everything in 1-to-1 Training</li>
+          <li>Personal nutrition plan</li>
+          <li>Regular check-ins and plan updates</li>
+          <li>Meal and shopping guidance for Malta</li>
+        </ul>
+        <a class="btn" href="#contact">Choose Full Package</a>
+      </article>
+    </div>
+    <p class="note">Adding nutrition costs €50 more a month.</p>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about">
+    <div>
+      <h2>Hi, I'm Carlito</h2>
+      <p>I'm a Level 2 qualified personal trainer based in Malta.</p>
+      <p>Tell me what you want, whether that's losing fat or getting stronger, and we'll start from where you are now.</p>
+    </div>
+    <div class="facts">
+      <div><strong>Based in Malta</strong><span>Malta</span></div>
+      <div><strong>Where we train</strong><span>Best Gyms Malta</span></div>
+      <div><strong>Qualifications</strong><span>Level 2 Personal Trainer</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>Get in touch</h2>
+    <p>Tell me your goal and I'll get back to you to arrange a chat.</p>
+    <div class="row">
+      <a class="btn" href="https://wa.me/35679222406">Message on WhatsApp</a>
+      <a class="btn ghost" href="mailto:catlitobugeja@gmail.com?subject=Personal%20training%20enquiry">Send an email</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Carlito Bugeja Training · Malta</div>
+</footer>
+
+</body>
+</html>
